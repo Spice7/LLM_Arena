@@ -1,0 +1,44 @@
+{
+  "model_id": "google/gemma-4-E4B-it",
+  "load_in_4bit": true,
+  "compute_dtype": "bfloat16",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": ".*language_model.*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$"
+  },
+  "learning_rate": 0.0002,
+  "epochs": 1.0,
+  "grad_accum": 8,
+  "warmup_ratio": 0.05,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "max_seq_len": 6144,
+  "seed": 0,
+  "eval_generate": 12,
+  "max_steps": null,
+  "log_dir": "logs/train",
+  "runs": [
+    {
+      "name": "logical",
+      "data": "data/synth/logical",
+      "out": "adapters/trained/logical"
+    },
+    {
+      "name": "aggressive",
+      "data": "data/synth/aggressive",
+      "out": "adapters/trained/aggressive"
+    },
+    {
+      "name": "cautious",
+      "data": "data/synth/cautious",
+      "out": "adapters/trained/cautious"
+    },
+    {
+      "name": "social",
+      "data": "data/synth/social",
+      "out": "adapters/trained/social"
+    }
+  ]
+}
