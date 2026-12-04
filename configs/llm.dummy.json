@@ -1,0 +1,18 @@
+{
+  "model_id": "google/gemma-4-E4B-it",
+  "adapters": {"A": "adapters/dummy/A", "B": "adapters/dummy/B", "C": "adapters/dummy/C", "D": "adapters/dummy/D", "E": "adapters/dummy/E"},
+  "load_in_4bit": true,
+  "compute_dtype": "bfloat16",
+  "device_map": "auto",
+  "max_memory": null,
+  "max_input_tokens": null,
+  "seed": 0,
+  "generation": {
+    "max_new_tokens": 384,
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "enable_thinking": false
+  }
+}
