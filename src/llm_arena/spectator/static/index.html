@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Arena — 관전</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="phase-none">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">LLM ARENA</span>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="watch" role="tab">관전</button>
+      <button class="tab" data-view="results" role="tab">결과</button>
+    </nav>
+
+    <div class="controls" id="watch-controls">
+      <label class="field">
+        <span>경기</span>
+        <select id="match-select"><option value="">경기 없음</option></select>
+      </label>
+      <label class="check" title="새 경기가 시작되면 자동으로 전환">
+        <input type="checkbox" id="follow-latest" checked>
+        <span>최신 경기 따라가기</span>
+      </label>
+      <label class="field">
+        <span>재생</span>
+        <select id="speed">
+          <option value="0">즉시</option>
+          <option value="250">빠르게</option>
+          <option value="800">보통</option>
+          <option value="1600">느리게</option>
+        </select>
+      </label>
+      <button id="replay" class="btn ghost" title="처음부터 다시 보기">↺ 다시 보기</button>
+      <label class="switch" title="실제 역할, 밤 행동, 형식 오류를 보여 줍니다">
+        <input type="checkbox" id="spectator-toggle">
+        <span class="slider" aria-hidden="true"></span>
+        <span>관전자 시점</span>
+      </label>
+    </div>
+  </header>
+
+  <main id="view-watch" class="view">
+    <section class="status-strip">
+      <div id="live-pill" class="pill idle">대기 중</div>
+      <div id="day-label" class="day-label">—</div>
+      <div id="phase-label" class="phase-label"></div>
+      <div id="phase-progress" class="phase-progress"></div>
+    </section>
+
+    <div class="arena">
+      <aside class="players" id="players" aria-label="플레이어"></aside>
+
+      <section class="feed-wrap" aria-label="진행 기록">
+        <div id="feed" class="feed">
+          <div class="empty" id="feed-empty">
+            <p>관전할 경기를 기다리는 중입니다.</p>
+            <p class="hint">터미널에서 <code>llm-arena run --log logs/m001.jsonl</code> 로 경기를 시작하세요.</p>
+          </div>
+        </div>
+        <div id="thinking" class="thinking hidden"></div>
+      </section>
+
+      <aside class="side" aria-label="현황">
+        <div class="panel" id="vote-panel">
+          <h3>투표 현황</h3>
+          <div id="vote-bars" class="vote-bars"><p class="muted">아직 투표가 없습니다.</p></div>
+        </div>
+        <div class="panel spec-only" id="balance-panel">
+          <h3>진영 현황 <span class="tag">관전자</span></h3>
+          <div id="balance"></div>
+        </div>
+        <div class="panel hidden" id="result-panel"></div>
+      </aside>
+    </div>
+  </main>
+
+  <main id="view-results" class="view hidden">
+    <div class="results-head">
+      <h2>5경기 세트 결과</h2>
+      <p class="muted">5경기 한 세트만으로 모델의 우열을 단정하지 않습니다. 무승부는 승·패와 따로 집계하며, 시스템 장애로 중단된 경기는 제외합니다.</p>
+    </div>
+    <div id="results"></div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
