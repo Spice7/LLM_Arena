@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-arena"
+version = "0.1.0"
+description = "LLM Arena — 마피아형 사회적 추론 게임 엔진 (MVP: Python Game Engine + Mock Agent)"
+requires-python = ">=3.10"
+dependencies = []  # 엔진은 표준 라이브러리만 사용한다 (LLM 라이브러리 의존 금지).
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+# Gemma 4 + PEFT 추론용. torch는 CUDA 빌드를 pytorch.org 안내대로 먼저 설치한다.
+ml = ["transformers>=5", "peft", "accelerate", "bitsandbytes", "pillow"]  # pillow: Gemma 4 프로세서의 이미지 전처리기 로딩에 필요
+
+[project.scripts]
+llm-arena = "llm_arena.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+llm_arena = ["spectator/static/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
